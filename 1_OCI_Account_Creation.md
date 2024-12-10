@@ -28,6 +28,7 @@ Step_8: Please add the client's payment credentials.
 ![image](https://github.com/user-attachments/assets/7cfa4872-73a6-45f8-ae7e-515e0e4252f6)
 
 Step_9:After the payment had been made, we will able to login with our credentials.
+
 ![image](https://github.com/user-attachments/assets/5c1f5e4b-3f33-4aa7-939a-7f9540b78238)
 
 
