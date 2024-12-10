@@ -10,7 +10,7 @@ Step_2:Fill up the details and verify the email.
 
 ![image](https://github.com/user-attachments/assets/c647c634-165d-4bc3-be29-39fe9fbcee55)
 
-Step_3: After email verfiction, please put the password and reconfirm it.
+Step_3: After email verification, please put the password and reconfirm it.
 
 Step_4: Customer type: Choose corporate for business purposes, else can choose indidvidual for personal praactice.
 
