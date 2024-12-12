@@ -24,4 +24,11 @@ Step5: Review the VCN details and then create.
 
 ![image](https://github.com/user-attachments/assets/2cdcce4c-9126-4dbc-b5e0-b37169c0955d)
 
+Step6: VCN creation successfully done. You can view your VCN now.
+
+![image](https://github.com/user-attachments/assets/ef0d6ae9-58cd-42e9-b6f0-67feeeaec68b)
+
+![image](https://github.com/user-attachments/assets/cffb226a-6d14-4dcb-b9d7-92ce55f8b7e6)
+
+
 
