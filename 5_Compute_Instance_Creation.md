@@ -57,6 +57,12 @@ Below are the steps to create a compute instance in OCI
 
 ## Step10: Instance Created.
    Can view the created Instance.
+
+![image](https://github.com/user-attachments/assets/853292c5-57c9-4081-9eea-4d60e4dde54b)
+
+![image](https://github.com/user-attachments/assets/920d6563-cc76-4b13-8d70-5cc04b572b31)
+
+
  
 
 
