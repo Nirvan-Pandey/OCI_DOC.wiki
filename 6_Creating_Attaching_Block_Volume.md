@@ -122,6 +122,63 @@ Step2: Run pvdisplay to see the volume.
 ```
 ## 6.5_**Create a Volume Group**
 
+Step1: Create a volume group by running vgcreate.
+
+```
+vgcreate vg_u01 /dev/sdb1
+```
+![image](https://github.com/user-attachments/assets/da80b88e-0b38-4b37-8ccb-ad0a3a19c4ec)
+
+Run “vgdisplay vg_u01” to display the volume group created and to see the Number of Physical Extent.
+
+## 6.6_**Create a logical volume by lvcreate and map it to our volume group**
+
+Step1: Creatting Logical Vol & Mapping it Vo
+```
+lvcreate -l 12799 -n lv_u01 vg_u01
+
+ls -l /dev/mapper/vg_u01-lv_u01
+
+![image](https://github.com/user-attachments/assets/40ef187a-fe16-4867-a99f-83ada6155948)
+
+Logical volume is created inside our volume group .
+
+## 6.7_**Formatting this logical volume using a file system**
+
+Step1: Running the command mkfs using ext4 file system.
+```
+mkfs.ext4 /dev/mapper/vg_u01-lv_u01
+```
+![image](https://github.com/user-attachments/assets/90271edd-dd89-4e70-9162-ef34a31839b7)
+
+## 6.8_**Creating a Directory to mount the logical volume**
+
+Step1: Making directory and mounting it.
+```
+mkdir /u01
+mount -t ext4  /dev/mapper/vg_u01-lv_u01  /u01
+```
+Step2: After mounting run df - h to see that the logical volume is mounted.
+
+![image](https://github.com/user-attachments/assets/b2973da9-1e2f-4d2e-aeb3-fcd822c1e2fc)
+
+
+## 6.9_**Mount the volume permanently in /etc/fstab or else it will get removed after the server reboots.**
+
+Step1: Add the line below in /etc/fstab
+```
+/dev/mapper/vg_u01-lv_u01  /u01  ext4  defaults,_netdev,nofail 0 2
+```
+Step2: Run the command "systemctl daemon-reload" to mount this volume premanently.
+```
+systemctl daemon-reload
+```
+Step3: See Again to confirm by using dh -h
+![image](https://github.com/user-attachments/assets/0f92da72-6d5d-4dc5-ad76-7e4d8208e0a2)
+
+
+
+
 
 
 
