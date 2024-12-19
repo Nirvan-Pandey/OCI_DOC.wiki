@@ -42,6 +42,97 @@ Navigate to Burger Menu --> Compute --> Instances --> Click on the Instance wher
 
 ## 6.3_**Reflecting the Block Volume in server**
 
+Step1: After the Block Volume had been attached, Login to the server through Putty, in order to update the new volume in the server.
+
+Step2: You will login through opc user which is the instance user. For performing to root user, we need to use the sudo command.
+```
+# sudo su - root
+```
+![image](https://github.com/user-attachments/assets/e72cf488-4233-4170-b68e-366f4ac54982)
+
+Step3: Run lsblk command to check the existing volumes in the server. 
+
+```
+#lsblk
+``` 
+![image](https://github.com/user-attachments/assets/067563be-bc75-4d00-8a90-db59d44a2d47)
+
+Step4: Go to the attached block volumes and then click on the 3 dots at the end.
+   
+![image](https://github.com/user-attachments/assets/0f826884-e6c0-435f-84b2-5dcd6e146f0a)
+
+## Click ISCSI commands and infromation
+
+![image](https://github.com/user-attachments/assets/d252f5ec-a9c7-4812-a543-90c580c6f916)
+
+## Copy the connect command 
+
+![image](https://github.com/user-attachments/assets/5273c743-77b5-419f-8438-1bdfe705ec24)
+
+## Paste in the putty server.
+
+![image](https://github.com/user-attachments/assets/8e23241c-8529-473e-a4c3-d17651067d9d)
+
+Step5: Run again lsblk to check the BV and one new volume is created.
+
+![image](https://github.com/user-attachments/assets/d5b2a290-87b3-4791-ac9c-6d16d6fd90e5)
+
+Step6: Run df –h command to check if this volume is showing or not.
+```
+# df -h
+```
+
+![image](https://github.com/user-attachments/assets/0e0d45b7-40e1-49c4-bd69-1b6694b04b71)
+
+**As the volume is still not showing, we need to mount this volume to be ready to be used.**
+
+## 6.4_**Create a New Partition**
+
+Step1: Format the disk and type m for help.
+
+```
+# fdisk /dev/sdb
+```
+
+![image](https://github.com/user-attachments/assets/896b92a8-3083-47e5-ac4a-0b00aa63998f)
+![image](https://github.com/user-attachments/assets/6d99b7c2-f85e-4ae9-86ec-57cd37d509a3)
+
+Step2: Type “n” to create a new partition. Select default.
+
+![image](https://github.com/user-attachments/assets/900fb341-98a4-4dcf-9615-695ef81794fd)
+
+Step3: Type w in help to write the partition and then run lsblk to check the partition.
+
+![image](https://github.com/user-attachments/assets/ce3dfac3-3cfc-4ad4-8fbf-4c26f3caae52)
+![image](https://github.com/user-attachments/assets/a72ef442-1e0c-46c3-af3d-ace3c2ad22d4)
+
+## 6.5_**Create a Physical Volume**
+
+Ste1:Run pvcreate command to create physical volume.
+```
+# pvcreate /dev/sdb1
+```
+![image](https://github.com/user-attachments/assets/704f8f90-a7c4-44a6-bcf9-8ad70bdfa78f)
+
+Step2: Run pvdisplay to see the volume.
+
+![image](https://github.com/user-attachments/assets/34e59e6f-6709-4500-9add-79a3941099c2)
+```
+# pvdisplay /dev/sdb1
+```
+## 6.5_**Create a Volume Group**
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
