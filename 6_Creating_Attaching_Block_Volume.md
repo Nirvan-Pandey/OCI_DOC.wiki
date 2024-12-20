@@ -2,13 +2,13 @@
 
  ## 6.1_**Steps to create a Block Volume**
  
-Step1: Navigate to Burger Menu --> Storage --> Block Volumes --> Create Block Volume
+   Step1: Navigate to Burger Menu --> Storage --> Block Volumes --> Create Block Volume
 
 ![image](https://github.com/user-attachments/assets/7515aaa8-a2b5-49f6-9656-60c522d03ed5)
 
 ![image](https://github.com/user-attachments/assets/0e661b5e-6527-4e8f-976c-99c5cb14dd51)
 
-Step2: Fill in the details - Block Volume Name, Compartment Name, Availability zone etc and click on "Create Block Volume". 
+ Step2: Fill in the details - Block Volume Name, Compartment Name, Availability zone etc and click on "Create Block Volume". 
 
 Note: _Please ensure to create the Block volume in the same Compartment and Availability zone as the compute instance, so that it can be added to it._
 
@@ -18,7 +18,7 @@ Note: _Please ensure to create the Block volume in the same Compartment and Avai
 ![image](https://github.com/user-attachments/assets/1de2af85-4e8d-4861-b210-9eab1b87c12d)
 ![image](https://github.com/user-attachments/assets/cb87a63a-8e69-4477-b12a-0991e7887f77)
 
-Step3: New block volume has been create and you can view and find it available.
+  Step3: New block volume has been create and you can view and find it available.
 
 ![image](https://github.com/user-attachments/assets/87d52345-6065-45cf-abab-3bddb21fbfad)
 
@@ -61,23 +61,23 @@ Step4: Go to the attached block volumes and then click on the 3 dots at the end.
    
 ![image](https://github.com/user-attachments/assets/0f826884-e6c0-435f-84b2-5dcd6e146f0a)
 
-## Click ISCSI commands and infromation
+Step5: Click ISCSI commands and information
 
 ![image](https://github.com/user-attachments/assets/d252f5ec-a9c7-4812-a543-90c580c6f916)
 
-## Copy the connect command 
+Step6: Copy the connect command 
 
 ![image](https://github.com/user-attachments/assets/5273c743-77b5-419f-8438-1bdfe705ec24)
 
-## Paste in the putty server.
+Step7: Paste in the putty server.
 
 ![image](https://github.com/user-attachments/assets/8e23241c-8529-473e-a4c3-d17651067d9d)
 
-Step5: Run again lsblk to check the BV and one new volume is created.
+Step8: Run again lsblk to check the BV and one new volume is created.
 
 ![image](https://github.com/user-attachments/assets/d5b2a290-87b3-4791-ac9c-6d16d6fd90e5)
 
-Step6: Run df –h command to check if this volume is showing or not.
+Step9: Run df –h command to check if this volume is showing or not.
 ```
 # df -h
 ```
@@ -108,7 +108,7 @@ Step3: Type w in help to write the partition and then run lsblk to check the par
 
 ## 6.5_**Create a Physical Volume**
 
-Ste1:Run pvcreate command to create physical volume.
+Step1:Run pvcreate command to create physical volume.
 ```
 # pvcreate /dev/sdb1
 ```
@@ -132,13 +132,12 @@ vgcreate vg_u01 /dev/sdb1
 Run “vgdisplay vg_u01” to display the volume group created and to see the Number of Physical Extent.
 
 ## 6.6_**Create a logical volume by lvcreate and map it to our volume group**
-
-Step1: Creatting Logical Vol & Mapping it Vo
+Step1: Creating Logical Volume & Mapping it Volume group
 ```
 lvcreate -l 12799 -n lv_u01 vg_u01
 
 ls -l /dev/mapper/vg_u01-lv_u01
-
+```
 ![image](https://github.com/user-attachments/assets/40ef187a-fe16-4867-a99f-83ada6155948)
 
 Logical volume is created inside our volume group .
@@ -161,7 +160,6 @@ mount -t ext4  /dev/mapper/vg_u01-lv_u01  /u01
 Step2: After mounting run df - h to see that the logical volume is mounted.
 
 ![image](https://github.com/user-attachments/assets/b2973da9-1e2f-4d2e-aeb3-fcd822c1e2fc)
-
 
 ## 6.9_**Mount the volume permanently in /etc/fstab or else it will get removed after the server reboots.**
 
