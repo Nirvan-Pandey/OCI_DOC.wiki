@@ -69,6 +69,9 @@ systemctl reboot sshd
 
 ## Step11: Before logging out of the current session, keep it open and log in from a new session using password.
 
+![image](https://github.com/user-attachments/assets/a9eecf3a-c10b-42b3-b250-9f432085aeee)
+
+
 
 
 
