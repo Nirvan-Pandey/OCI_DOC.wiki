@@ -46,14 +46,14 @@ Step1: After the Block Volume had been attached, Login to the server through Put
 
 Step2: You will login through opc user which is the instance user. For performing to root user, we need to use the sudo command.
 ```
-# sudo su - root
+sudo su - root
 ```
 ![image](https://github.com/user-attachments/assets/e72cf488-4233-4170-b68e-366f4ac54982)
 
 Step3: Run lsblk command to check the existing volumes in the server. 
 
 ```
-#lsblk
+lsblk
 ``` 
 ![image](https://github.com/user-attachments/assets/067563be-bc75-4d00-8a90-db59d44a2d47)
 
@@ -79,7 +79,7 @@ Step8: Run again lsblk to check the BV and one new volume is created.
 
 Step9: Run df –h command to check if this volume is showing or not.
 ```
-# df -h
+df -h
 ```
 
 ![image](https://github.com/user-attachments/assets/0e0d45b7-40e1-49c4-bd69-1b6694b04b71)
@@ -91,7 +91,7 @@ Step9: Run df –h command to check if this volume is showing or not.
 Step1: Format the disk and type m for help.
 
 ```
-# fdisk /dev/sdb
+fdisk /dev/sdb
 ```
 
 ![image](https://github.com/user-attachments/assets/896b92a8-3083-47e5-ac4a-0b00aa63998f)
@@ -110,7 +110,7 @@ Step3: Type w in help to write the partition and then run lsblk to check the par
 
 Step1:Run pvcreate command to create physical volume.
 ```
-# pvcreate /dev/sdb1
+pvcreate /dev/sdb1
 ```
 ![image](https://github.com/user-attachments/assets/704f8f90-a7c4-44a6-bcf9-8ad70bdfa78f)
 
@@ -118,7 +118,7 @@ Step2: Run pvdisplay to see the volume.
 
 ![image](https://github.com/user-attachments/assets/34e59e6f-6709-4500-9add-79a3941099c2)
 ```
-# pvdisplay /dev/sdb1
+pvdisplay /dev/sdb1
 ```
 ## 6.5_**Create a Volume Group**
 
@@ -155,6 +155,7 @@ mkfs.ext4 /dev/mapper/vg_u01-lv_u01
 Step1: Making directory and mounting it.
 ```
 mkdir /u01
+
 mount -t ext4  /dev/mapper/vg_u01-lv_u01  /u01
 ```
 Step2: After mounting run df - h to see that the logical volume is mounted.
@@ -171,7 +172,7 @@ Step2: Run the command "systemctl daemon-reload" to mount this volume premanentl
 ```
 systemctl daemon-reload
 ```
-Step3: See Again to confirm by using dh -h
+Step3: See Again to confirm by using df -h
 ![image](https://github.com/user-attachments/assets/0f92da72-6d5d-4dc5-ad76-7e4d8208e0a2)
 
 
