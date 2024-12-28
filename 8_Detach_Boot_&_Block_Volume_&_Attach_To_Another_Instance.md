@@ -128,6 +128,51 @@ vi fstab
   
  Navigate to https://github.com/Nirvan-Pandey/OCI_DOC/wiki/5_Compute_Instance_Creation
 
+![image](https://github.com/user-attachments/assets/c46a3151-496e-4cab-9a49-3b6b564190ae)
+
+# 8_4: Replace Boot Volume
+ 
+ We will swap the new instance's boot volume with the one we want to use.
+
+ Step1: Stop the instance.
+
+![image](https://github.com/user-attachments/assets/df202254-8ed5-4551-a314-811769814ca4)
+![image](https://github.com/user-attachments/assets/16647ee3-ca7a-4da1-a052-49bd55e0a5ea)
+
+ Step2: Replacing the Boot Volume in the new instance.
+
+![image](https://github.com/user-attachments/assets/4ccf75c8-73c5-440d-a006-a6978de98fc6)
+![image](https://github.com/user-attachments/assets/c9f6d858-37e9-47e6-b670-230b4a4a5977)
+
+Old boot volume is successfully incorporated into new Instance.
+
+![image](https://github.com/user-attachments/assets/c9ad80cf-41d4-483e-8272-a9842943e827)
+
+ Step3: Reboot and start the instance.
+
+![image](https://github.com/user-attachments/assets/3bbeba2e-5d23-4f9a-9ac8-eaf0ba627ea2)
+ 
+# 8_4: Attach existing Block Volume to a new instance.
+
+ Navigate to BurgerMenu-->Storage-->BlockVolume--> Select the Block Volume to be attached --> Select "Attached Instance" option On the left side --> 
+ Click on "Attach to Instance" --> Select New Instance Name and click "Attach" --> Block volume is now attached to the Instance.
+
+![image](https://github.com/user-attachments/assets/66137afd-2503-47b1-9840-ade2ddc85810)
+![image](https://github.com/user-attachments/assets/2c122000-4834-4a58-b2d3-9971a7e5d046)
+![image](https://github.com/user-attachments/assets/bbfa1e45-6c1a-4e3c-90bb-df625e378d8e)
+
+# 8_5: Reflecting Block Volume on server
+ Navigate to 6_3 https://github.com/Nirvan-Pandey/OCI_DOC/wiki/6_Creating_Attaching_Block_Volume
+
+
+
+
+
+
+
+
+
+
 
 
 
