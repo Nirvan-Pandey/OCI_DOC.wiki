@@ -128,7 +128,7 @@ vi fstab
   
  Navigate to https://github.com/Nirvan-Pandey/OCI_DOC/wiki/5_Compute_Instance_Creation
 
-![image](https://github.com/user-attachments/assets/c46a3151-496e-4cab-9a49-3b6b564190ae)
+![image](https://github.com/user-attachments/assets/c1dd7bb3-b9f7-4840-9cb6-d4a96387c268)
 
 # 8_4: Replace Boot Volume
  
@@ -165,9 +165,13 @@ Old boot volume is successfully incorporated into new Instance.
  Navigate to 6_3 https://github.com/Nirvan-Pandey/OCI_DOC/wiki/6_Creating_Attaching_Block_Volume
  
  Step1: Attach the block volume in OCI
+
  Step2: Login to putty and make changes from opc to root user.
+
  Step3: Copy the iSCSI commands from OCi and execute in putty.
+
  Step4: Run lsblk and df -h to check the status.
+
 ![image](https://github.com/user-attachments/assets/b8a5b622-47b9-4c80-88bc-bfc5b91b355d)
 
  Step5: Make a directory u01/ and mount it.
@@ -193,7 +197,7 @@ df-h
 ```
 cd /etc
 ```
-Edit thr fstab file and add below line in the last of the file.
+Edit the fstab file and add below line in the last of the file.
 ```
 vi fstab
 ```
@@ -210,6 +214,7 @@ mount -a
 ![image](https://github.com/user-attachments/assets/ef5194ae-ac33-4e78-b5cb-47bc23bcd9a3)
  
  Step6: Reboot the server.
+
 ![image](https://github.com/user-attachments/assets/43ab97e0-7f67-4076-a66c-9fe83bdcdbf2)
 ```
 systemctl daemon-reload
