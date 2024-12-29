@@ -163,6 +163,70 @@ Old boot volume is successfully incorporated into new Instance.
 
 # 8_5: Reflecting Block Volume on server
  Navigate to 6_3 https://github.com/Nirvan-Pandey/OCI_DOC/wiki/6_Creating_Attaching_Block_Volume
+ 
+ Step1: Attach the block volume in OCI
+ Step2: Login to putty and make changes from opc to root user.
+ Step3: Copy the iSCSI commands from OCi and execute in putty.
+ Step4: Run lsblk and df -h to check the status.
+![image](https://github.com/user-attachments/assets/b8a5b622-47b9-4c80-88bc-bfc5b91b355d)
+
+ Step5: Make a directory u01/ and mount it.
+```
+mkdir /u01
+```
+```
+mount -t ext4  /dev/mapper/vg_u01-lv_u01  /u01
+```
+```
+lsblk
+```
+```
+df-h
+```
+ 
+![image](https://github.com/user-attachments/assets/62e0a0e8-ed11-42d7-bc76-389798169726)
+
+ Now the block volume is preserved and the logical volume is mounted.
+
+ Step5: Mount the volume permanently in /etc/fstab.
+ Go to etc folder
+```
+cd /etc
+```
+Edit thr fstab file and add below line in the last of the file.
+```
+vi fstab
+```
+```
+/dev/mapper/vg_u01-lv_u01  /u01  ext4  defaults,_netdev,nofail 0 2
+```
+![image](https://github.com/user-attachments/assets/2925f61e-ac79-469f-ad8e-9568676b2a6a)
+
+ Save the file
+![image](https://github.com/user-attachments/assets/9d48c01e-d1ec-48f4-87fb-e9a0fea3217a)
+```
+mount -a
+```
+![image](https://github.com/user-attachments/assets/ef5194ae-ac33-4e78-b5cb-47bc23bcd9a3)
+ 
+ Step6: Reboot the server.
+![image](https://github.com/user-attachments/assets/43ab97e0-7f67-4076-a66c-9fe83bdcdbf2)
+```
+systemctl daemon-reload
+```
+ Step7: Compare the no of files and the size of the directory.
+```
+ls -ltrh
+```
+```
+du -sh
+```
+![image](https://github.com/user-attachments/assets/16c5cb92-558f-47f7-b510-321ae65b6beb)
+
+## This completes the Replacing of existing boot and block volume and reattaching to a new instance.
+
+
+
 
 
 
