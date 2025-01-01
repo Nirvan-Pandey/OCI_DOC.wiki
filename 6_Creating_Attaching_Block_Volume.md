@@ -18,7 +18,7 @@ Note: _Please ensure to create the Block volume in the same Compartment and Avai
 ![image](https://github.com/user-attachments/assets/1de2af85-4e8d-4861-b210-9eab1b87c12d)
 ![image](https://github.com/user-attachments/assets/cb87a63a-8e69-4477-b12a-0991e7887f77)
 
-  Step3: New block volume has been create and you can view and find it available.
+  Step3: New block volume has been created and you can view and find it available.
 
 ![image](https://github.com/user-attachments/assets/87d52345-6065-45cf-abab-3bddb21fbfad)
 
@@ -37,7 +37,9 @@ Step2: Choose Attachment and Access type and select instance name and the path. 
 ![image](https://github.com/user-attachments/assets/1c20120d-ca72-4255-b38a-b37869ce3797)
 
 Step3: Reconfirm the instance has attached volume.
-Navigate to Burger Menu --> Compute --> Instances --> Click on the Instance where the Block Volume was attached --> Go to "Attached Block Volumes" --> The added Block volume can be seen
+Navigate to Burger Menu --> Compute --> Instances --> Click on the Instance where the Block Volume was attached --> Go to "Attached Block Volumes" --> 
+
+The added Block volume can be seen
 ![image](https://github.com/user-attachments/assets/d15d1a5e-54ad-411d-8603-ab049a29c35a)
 
 ## 6.3_**Reflecting the Block Volume in server**
@@ -74,6 +76,9 @@ Step7: Paste in the putty server.
 ![image](https://github.com/user-attachments/assets/8e23241c-8529-473e-a4c3-d17651067d9d)
 
 Step8: Run again lsblk to check the BV and one new volume is created.
+```
+lsblk
+```
 
 ![image](https://github.com/user-attachments/assets/d5b2a290-87b3-4791-ac9c-6d16d6fd90e5)
 
@@ -128,7 +133,9 @@ Step1: Create a volume group by running vgcreate.
 vgcreate vg_u01 /dev/sdb1
 ```
 ![image](https://github.com/user-attachments/assets/da80b88e-0b38-4b37-8ccb-ad0a3a19c4ec)
-
+```
+vgdisplay vg_u01
+```
 Run “vgdisplay vg_u01” to display the volume group created and to see the Number of Physical Extent.
 
 ## 6.6_**Create a logical volume by lvcreate and map it to our volume group**
@@ -158,13 +165,20 @@ mkdir /u01
 
 mount -t ext4  /dev/mapper/vg_u01-lv_u01  /u01
 ```
-Step2: After mounting run df - h to see that the logical volume is mounted.
+Step2: After mounting run df -h to see that the logical volume is mounted.
 
 ![image](https://github.com/user-attachments/assets/b2973da9-1e2f-4d2e-aeb3-fcd822c1e2fc)
 
 ## 6.9_**Mount the volume permanently in /etc/fstab or else it will get removed after the server reboots.**
 
-Step1: Add the line below in /etc/fstab
+Step1: Go to etc folder
+```
+cd /etc
+```
+Step2: Edit the fstab file and add the line below in it.
+```
+vi fstab
+```
 ```
 /dev/mapper/vg_u01-lv_u01  /u01  ext4  defaults,_netdev,nofail 0 2
 ```
@@ -173,6 +187,7 @@ Step2: Run the command "systemctl daemon-reload" to mount this volume premanentl
 systemctl daemon-reload
 ```
 Step3: See Again to confirm by using df -h
+
 ![image](https://github.com/user-attachments/assets/0f92da72-6d5d-4dc5-ad76-7e4d8208e0a2)
 
 
