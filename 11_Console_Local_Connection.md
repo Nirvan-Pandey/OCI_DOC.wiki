@@ -86,11 +86,52 @@ Now, choose the Paste Public Key option and paste the public key that we generat
 
 ![image](https://github.com/user-attachments/assets/9b1749d9-2ec6-4060-a7c9-76ac0ad5ac84)
 
-console connection is created and active.
+Console connection is created and active.
+
 ![image](https://github.com/user-attachments/assets/1a188a15-4a9b-4912-95d5-9a39d213290f)
 
-click in three dot in right corner of created console connection and select copy serial console connectuon for linux/mac
+Click on three dot in the right corner of created console connection and select copy serial console connectuon for linux/mac
+
 ![image](https://github.com/user-attachments/assets/d338d4d3-17f2-4912-8e06-e1c202584802)
+
+Execute this copied command in putty.
+
+(Note: Before executing this command, ensure it is executed where the public and private keys were created i.e healthy instance)
+
+![image](https://github.com/user-attachments/assets/c8353836-3098-4748-93c1-7b7fec6192cd)
+
+Now go to the problematic instance and Force Reboot in console
+![image](https://github.com/user-attachments/assets/2b3fabc8-5bd8-4a2e-b0ef-7fbf55efc1d3)
+
+And then immediately switch to putty and keep pressing esc (escape key) till we get the below screen.
+
+![image](https://github.com/user-attachments/assets/29f36e5d-1d71-4ede-9069-0bf1b39e7237)
+
+Enter
+
+Now you reached to the problematic instance
+![image](https://github.com/user-attachments/assets/c0e54c1f-1042-4dff-9558-cc39b0782fa2)
+
+
+Now, switch to the console and delete the created local connection
+
+![image](https://github.com/user-attachments/assets/5215a12a-4009-446c-ac2b-0733a3a895f4)
+![image](https://github.com/user-attachments/assets/e8d2eea3-6245-4b9f-a11b-fd1204962f22)
+![image](https://github.com/user-attachments/assets/7ec1ae4f-f187-47b1-9fe3-6c30bb06d1c4)
+
+Then Force reboot the problematic instance (Test9)
+![image](https://github.com/user-attachments/assets/665fe3d0-1085-47d8-8428-57ddc795a663)
+
+and you can see in putty we are now out of local host of problematic instance (Test9) and automatically switched to healthy instance (Test8)
+
+![image](https://github.com/user-attachments/assets/ee9efba0-1b56-4fa4-87a8-a5cd20b9c0cf)
+
+Finally, log in to problematic instance with OPC user and reset the password log in for the same
+
+![image](https://github.com/user-attachments/assets/61b8a30d-1d1b-4899-9ac1-6319c559b2d9)
+
+
+
 
 
 
