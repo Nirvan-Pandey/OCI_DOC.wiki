@@ -65,6 +65,76 @@ df -h
 ```
 ![image](https://github.com/user-attachments/assets/7ce62efc-c007-4fd3-a4de-8e6324e91f84)
 
+ 6. Lists information about all available or specified block devices. 
+
+```
+lsblk
+```
+![image](https://github.com/user-attachments/assets/daa2ccbe-3eff-4ac1-bc25-6373d7a3ce66)
+
+## 14_4: Private Network Definition List
+
+In an organization where access to the public network is restricted, we need to create a private network definition list. 
+Follow these steps to create it:
+
+ Step 1: Access Network in Cloud Shell
+   Open your Cloud Shell.
+   Click on the Network option.
+
+ Step 2: Choose Private Network Definition List
+ In the Network section, select Private Network Definition List.
+
+![image](https://github.com/user-attachments/assets/35d608f7-7361-4ada-a9d1-54c33bd78818)
+
+ Step 3: Configure Parameters and Create.
+
+  Choose the necessary parameters for your private network.
+  Ensure to select the existing VPN and the compartment where you want to access the network.
+  You can choose any name for the network definition list.
+
+![image](https://github.com/user-attachments/assets/b82ea916-220b-46dd-ab45-233a15f4f40c)
+ 
+ Step4: Click Create to finalize the setup.
+
+By following these steps, you will successfully create a private network definition list in your Cloud Shell environment.
+
+## 14_5: Downloading files form cloudshell.
+   Step1: Create a sample file.
+```
+touch new.txt
+```
+   Step2: Check the list.
+```
+ls -lrth
+```
+  Step3: Redirect statement into the file.
+```
+echo 'This is test' >> new.txt
+```
+  Step4: Reverify the content by reading,
+```
+cat new.txt
+```
+  Step5: Download the file.
+
+ We can download the file by click on settings icon on the upper right hand of editor.
+
+ Enter the file name and download it.
+
+**Note: Please note that the files can be downloaded from home directory only. If the intended download file is not at the home directory, please mention the path of the file**.
+
+![image](https://github.com/user-attachments/assets/f5ac796f-5d45-4226-8f17-6bb2f9d0ca3a)
+![image](https://github.com/user-attachments/assets/1278cbe3-0b28-4d18-b29c-6e81b2dad88d)
+![image](https://github.com/user-attachments/assets/15231662-4297-4226-80d3-abb9d311dffa)
+![image](https://github.com/user-attachments/assets/c9209f3f-d175-4d3f-a16e-9be4f79dc0c4)
+
+
+
+
+
+
+ 
+
 
 
 
