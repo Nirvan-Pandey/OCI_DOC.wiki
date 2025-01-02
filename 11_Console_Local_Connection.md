@@ -104,14 +104,49 @@ Now go to the problematic instance and Force Reboot in console
 ![image](https://github.com/user-attachments/assets/2b3fabc8-5bd8-4a2e-b0ef-7fbf55efc1d3)
 
 And then immediately switch to putty and keep pressing esc (escape key) till we get the below screen.
+Use arrow key to reach Boot Manager menu and hit enter
 
-![image](https://github.com/user-attachments/assets/29f36e5d-1d71-4ede-9069-0bf1b39e7237)
+![image](https://github.com/user-attachments/assets/021e5a74-35a9-4481-8779-fe1666e99ec6)
 
-Enter
+Choose Oracle Linux and hit enter
 
-Now you reached to the problematic instance
-![image](https://github.com/user-attachments/assets/c0e54c1f-1042-4dff-9558-cc39b0782fa2)
+![image](https://github.com/user-attachments/assets/b3dff810-a79d-4513-8568-5dd05ec30254)
 
+Choose Oracle linux version 8. Press enter And then immediately press esc
+![image](https://github.com/user-attachments/assets/71c541d7-e9d6-45f8-b3eb-1e333ec244a9)
+
+Press e for edit.
+
+![image](https://github.com/user-attachments/assets/ae19b562-9137-4bc5-966c-be36df6e1462)
+
+Use right arrow to reach end of line And press space bar and then add init=/bin/bash
+Press ctrl+x to start.
+
+![image](https://github.com/user-attachments/assets/0bd09956-8130-4a90-b1b7-cbe61c993118)
+
+Now we reached to the root of problematic instance(Instance9)
+
+![image](https://github.com/user-attachments/assets/05cb8644-927e-4da6-91a7-3ed2da9d8d5d)
+
+As we can see, now we are in local host of problematic instance(Instance9) from there we can fix the issue in sshd file
+
+But, as we can see in below screen we have Read only permission for sshd_config file
+
+so, first we have to change the permission using /bin/mount -o remount, rw / command
+```
+/bin/mount -o remount, rw /
+```
+Then, run the copy command to overwrite the original file (sshd_config) with the backup file (sshd_config_bkp)
+```
+cp sshd_config_bkp sshd_config
+```
+![image](https://github.com/user-attachments/assets/80d90af5-19b5-4255-bdff-eb3872b86112)
+
+Compare both files by diff command and there are no differences.
+```
+diff sshd_config sshd_config_bkp
+```
+![image](https://github.com/user-attachments/assets/0cc4eb03-ef2b-4db2-b1cf-b5b23d9b47cd)
 
 Now, switch to the console and delete the created local connection
 
@@ -122,13 +157,16 @@ Now, switch to the console and delete the created local connection
 Then Force reboot the problematic instance (Test9)
 ![image](https://github.com/user-attachments/assets/665fe3d0-1085-47d8-8428-57ddc795a663)
 
-and you can see in putty we are now out of local host of problematic instance (Test9) and automatically switched to healthy instance (Test8)
+We can see in putty that we are now out of local host of problematic instance (Test9) and automatically switched to healthy instance (Test8)
 
 ![image](https://github.com/user-attachments/assets/ee9efba0-1b56-4fa4-87a8-a5cd20b9c0cf)
 
 Finally, log in to problematic instance with OPC user and reset the password log in for the same
 
 ![image](https://github.com/user-attachments/assets/61b8a30d-1d1b-4899-9ac1-6319c559b2d9)
+
+For changing password, please refer to 
+https://github.com/Nirvan-Pandey/OCI_DOC/wiki/7_Enabling_Password_Based_Access_For_User_Root
 
 
 
