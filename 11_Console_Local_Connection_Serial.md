@@ -1,4 +1,4 @@
-# Login through console connection
+# Resolving SSH issues through serial console connection
 
 If we are unable to login to an instance if SSH has issues like (Public/Private) keys are lost, password authentication is not set or SSHD config file have some issue. 
 
