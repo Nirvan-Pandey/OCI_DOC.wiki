@@ -6,7 +6,11 @@ Despite being a shared service, object storage is safe due to encryption. You ca
 
 Now, we will create an object storage bucket and see how it communicates with our instances.
 
-# 21_2: Creation of Object storage
+# 21_2: Block Storage vs Object Storage
+
+Block Storage is structured and ideal for high-performance applications like databases and VMs, while Object Storage is unstructured, allowing you to store any type of data in buckets, such as backups, media files, and logs.
+
+# 21_3: Creation of Object storage
 
  Step1: Navigation
 
@@ -44,7 +48,7 @@ A bucket is a logical container for storing objects (data files)
 ![image](https://github.com/user-attachments/assets/9dd6d20d-63da-462b-a020-54199c22250b)
 ![image](https://github.com/user-attachments/assets/a05407c3-7bad-4843-a3a0-4fbf53d78144)
 
-# 21_3: Upload objects in bucket.
+# 21_4: Upload objects in bucket.
 
  Step1: Navigate to the bucket.
  
@@ -60,7 +64,7 @@ A bucket is a logical container for storing objects (data files)
 
 ![image](https://github.com/user-attachments/assets/39fb49fd-28c5-4130-b91f-64b685cf6b47)
 
-# 21_4: Some Scenarios
+# 21_5: Some Scenarios
 
 I have uploaded same text file 'Test_document' twice. And now it is showing both the files are uploaded due to Enable Object Versioning was checked on.
 However you can see the IDs and timing of both files are different for segregration.
