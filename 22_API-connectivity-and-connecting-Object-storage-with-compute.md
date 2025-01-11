@@ -198,6 +198,27 @@ Reason Suspected: Policy not assigned.
 ![image](https://github.com/user-attachments/assets/1314e330-254b-4a58-91f7-82ce16fe76f9)
 ![image](https://github.com/user-attachments/assets/50780584-b152-4271-acb6-482f82b55d8c)
 
+Step14: Fresh error occurred,
+
+![image](https://github.com/user-attachments/assets/03cca742-1f30-42a7-bd3f-db209305b922)
+
+Troubleshoot the policy again and edit the policy
+
+![image](https://github.com/user-attachments/assets/feeb2d57-967e-4faa-bcf9-9d5cda7f17ba)
+
+Since my user was administrator, thats why policy and instances were not able to communicate.
+Allowing the administrator group to manage object in Compute in the policy.
+
+![image](https://github.com/user-attachments/assets/99f66007-16e9-4a04-9700-8d6ca342b52c)
+
+Again pushed the command to the object and it was successful.
+
+![image](https://github.com/user-attachments/assets/f139bfec-5cd5-4667-b646-6d3371850b81)
+![image](https://github.com/user-attachments/assets/36d642a0-0531-4168-b9fe-4e624355fc57)
+
+
+
+
 
 
 
