@@ -2,7 +2,7 @@
 This lab demonstrates how to configure a security list to allow ICMP traffic within the same subnet, also known as a self-rule. ICMP (Internet Control Message Protocol) is used for diagnostic and control purposes, such as ping and traceroute. Allowing ICMP traffic within the same subnet can help with network troubleshooting and monitoring. 
 
 # 23_2: Steps
-Below are the steps 
+  Below are the steps 
 
 ## 23_2_A: Open 1st instance in a putty and run below command to know host's IP.
 ```
@@ -13,7 +13,7 @@ hostname -i
 ## 23_2_B: Now open the 2nd instance and run hostname -i to know this IP.
 ![image](https://github.com/user-attachments/assets/4b3390ec-448f-41c6-83af-c00b0391a471)
 
-# 23_2_C: Now, will check the reachability of server by pinging one instance to another instance.
+## 23_2_C: Now, will check the reachability of server by pinging one instance to another instance.
 ```
 ping (host IP)
 ```
@@ -21,7 +21,7 @@ Both instances are not able to ping each other.
 
 ![image](https://github.com/user-attachments/assets/06c3e039-cebf-4bb3-b749-5f9533099738)
 
-# 23_2_D: Security List Overview
+## 23_2_D: Security List Overview
 
 A security list is a virtual firewall that controls the traffic to and from resources within a subnet. It consists of a set of rules that specify the allowed or denied traffic based on various criteria such as IP protocol, source and destination IP addresses, and ports.
 * Ingress Rules: Ingress rules specify the traffic allowed to enter the subnet from external sources, based on criteria such as source IP addresses, protocols, and ports.
@@ -30,7 +30,7 @@ A security list is a virtual firewall that controls the traffic to and from reso
 
 By configuring ingress and egress rules, you can control the flow of traffic to and from your instances, enhancing the security and management of your network.
 
-# 23_2_E: Navigate to Security List & See existing rules.
+## 23_2_E: Navigate to Security List & See existing rules.
 
 BurgerMenu-->Networking-->Virtual Cloud Network-->Click on VCN created-->Click on Public subnet vcn--> Click on Default Security List
 ![image](https://github.com/user-attachments/assets/b384de72-1d29-4948-b1b1-3087d1d05fee)
@@ -47,7 +47,7 @@ Egress Rule
 
 ![image](https://github.com/user-attachments/assets/758d2930-ac50-46d8-ad67-1df1e082245e)
 
-# 23_2_F: Resolution of reachability issue.
+## 23_2_F: Resolution of reachability issue.
 
 To allow all servers within the subnet to communicate with each other, we need to create a firewall rule that permits traffic within the subnet's IP range. This involves adding the following rule to the ingress rules:
 
