@@ -17,9 +17,9 @@ hostname -i
 ```
 ping (host IP)
 ```
+Both instances are not able to ping each other.
+
 ![image](https://github.com/user-attachments/assets/06c3e039-cebf-4bb3-b749-5f9533099738)
-
-
 
 # 23_2_D: Security List Overview
 
@@ -30,7 +30,7 @@ A security list is a virtual firewall that controls the traffic to and from reso
 
 By configuring ingress and egress rules, you can control the flow of traffic to and from your instances, enhancing the security and management of your network.
 
-# 23_2_E: Navigate to Security List
+# 23_2_E: Navigate to Security List & See existing rules.
 
 BurgerMenu-->Networking-->Virtual Cloud Network-->Click on VCN created-->Click on Public subnet vcn--> Click on Default Security List
 ![image](https://github.com/user-attachments/assets/b384de72-1d29-4948-b1b1-3087d1d05fee)
@@ -38,12 +38,43 @@ BurgerMenu-->Networking-->Virtual Cloud Network-->Click on VCN created-->Click o
 Ingress Rule
 ![image](https://github.com/user-attachments/assets/6c14e873-7599-4b92-81b6-e2969219f1b6)
 
+There is no rule defined for ping(ICMP) to reach to each other.
+
 Egress Rule
 ![image](https://github.com/user-attachments/assets/f17f3cf3-2d74-4d50-a6a5-de2fda413de8)
 
 **We are able to reach google.com , that infers the Egress rule is allowed however Ingress rule is preventing these instances to reach to each other.**
 
 ![image](https://github.com/user-attachments/assets/758d2930-ac50-46d8-ad67-1df1e082245e)
+
+# 23_2_F: Resolution of reachability issue.
+
+To allow all servers within the subnet to communicate with each other, we need to create a firewall rule that permits traffic within the subnet's IP range. This involves adding the following rule to the ingress rules:
+
+* Will see the series of the particular subnet.
+
+Navigate Menu-->Networking-->Click on vcn-->Copy IPV4(series) of the public subnet
+![image](https://github.com/user-attachments/assets/5283727f-c340-4380-a7df-131de65b1b22)
+
+* Allow this copied public subnet by adding Ingress rule under Security list.
+
+Networking-->Virtual Cloud Networks-->VCN-->Security List Details-->Ingress Rule-->Add
+
+![image](https://github.com/user-attachments/assets/5ad0a462-2aa3-4aef-bf49-b90b671fa395)
+
+Choose Source Type- CIDR, Source CIDR-- Copied public ip series IP Protocol --ICMP
+
+![image](https://github.com/user-attachments/assets/18796f4e-e057-4122-92b8-aa80d2f817b4)
+![image](https://github.com/user-attachments/assets/48a12154-e1a0-417a-bfcd-688945906d47)
+
+* Ping got successful, hence the servers are able to reach one another, within the subnet.
+
+![image](https://github.com/user-attachments/assets/65e772e2-66f1-44fc-830b-0d932b989f80)
+
+
+
+
+
 
 
 
