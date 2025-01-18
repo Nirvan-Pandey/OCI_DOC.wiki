@@ -47,21 +47,6 @@ Object storage stores data as objects, each comprising the data itself, metadata
 ## Example in OCI
 
 OCI Object Storage: Provides scalable, durable, and highly available storage for unstructured data. Buckets are used to store objects, and data can be accessed via RESTful APIs.
-```
-
-| **Feature**          | **Block Storage (Structured)**            | **Object Storage (Unstructured)**       |
-|-----------------------|-------------------------------------------|-----------------------------------------|
-| **Data Type**         | Structured                                | Unstructured                            |
-| **Performance**       | High performance, low latency             | Scalable, high durability               |
-| **Access Protocols**  | Block-level (iSCSI, Fibre Channel)        | HTTP/HTTPS (RESTful APIs)               |
-| **File System**       | Requires a file system                   | No file system required                 |
-| **Metadata**          | Limited metadata                         | Extensive metadata                      |
-| **Use Cases**         | Databases, VMs, transactional apps        | Backups, archives, big data, large files|
-| **OCI Example**       | OCI Block Volumes                         | OCI Object Storage                      |
-```
-
-
-
 
 
 
