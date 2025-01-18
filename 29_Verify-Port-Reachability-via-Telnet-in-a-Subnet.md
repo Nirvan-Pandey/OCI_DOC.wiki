@@ -10,3 +10,23 @@ By the end of this lab, you will:
 * Understand how to use Telnet to test port reachability between OCI instances.
 * Learn how to troubleshoot connectivity issues by modifying security configurations such as VCN Security Rules, NSGs, and firewall settings.
 * Successfully verify port reachability in a controlled OCI environment.
+
+# 29_3: Install Telnet
+
+## 29_3_A: Open two instances in PuTTY and run below command to know host's IP.
+```
+hostname -ip
+```
+## 29_3_B: Attempt to access their ports(22)
+```
+telnet (Opposite Instance Host IP) 22
+```
+## 29_3_C: Telnet not found.
+
+![image](https://github.com/user-attachments/assets/dd82bd90-a889-4885-8e4c-743fa54fd309)
+
+## 29_3_D: Install Telnet
+```
+yum install telnet
+```
+
