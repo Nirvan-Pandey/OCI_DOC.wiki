@@ -29,4 +29,50 @@ telnet (Opposite Instance Host IP) 22
 ```
 yum install telnet
 ```
+Type y and Now telnet has been downloaded.
+
+![image](https://github.com/user-attachments/assets/ad1e7e2a-dcd6-4683-8375-f14b541eeac4)
+
+Again we try to connect to another instance via telnet and we are still unable to connect.
+
+![image](https://github.com/user-attachments/assets/61dc42c9-b57e-4909-960a-8503decf7e4a)
+
+# 29_4: Enable Connectivity
+
+## 29_4_A: Copy the IP of Subnet (Public/Private)
+
+Navigate to Networking-->Virtual Cloud Networks-->VCN-->Subnets
+
+![image](https://github.com/user-attachments/assets/256b3c41-b88b-46ba-aca1-94b31fab3278)
+
+## 29_4_B: Check the ingress rules for the TCP protocol
+
+![image](https://github.com/user-attachments/assets/951728d0-5474-4429-8b72-0df05c3eb5fa)
+
+![image](https://github.com/user-attachments/assets/008008ac-9144-4249-9888-62e5b3ff084f)
+
+## 29_4_C: Add ingress rules.
+
+Source: Copied Public Subnet
+Protocol: TCP
+Port: 22
+
+![image](https://github.com/user-attachments/assets/e7e63655-ff48-4ff8-b61e-a91f1eccd42c)
+
+## 29_4_D: Ingress Rule is created.
+
+![image](https://github.com/user-attachments/assets/684b836b-f5c5-4cd5-b466-6ae143f078b1)
+
+# 29_5: Reconfirming Connectivity
+ 
+ Telnet IPS and we can see IPs are connected.
+
+![image](https://github.com/user-attachments/assets/fbead900-9278-46d1-8180-7481a5ca769c)
+
+
+
+
+
+
+
 
