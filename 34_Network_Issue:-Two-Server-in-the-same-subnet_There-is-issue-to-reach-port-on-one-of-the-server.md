@@ -1,10 +1,10 @@
-# 33_1: Overview
+# 34_1: Overview
 
 In this lab, we will demonstrate the usage of firewalld for managing server-level firewall rules. You will learn how to install and enable firewalld, open specific ports for network traffic, and later restrict access by removing a port.
 
 We will use tools like telnet to verify connectivity, highlighting how firewalld rules impact server accessibility. By the end of the lab, you will have hands-on experience with configuring firewalld to control incoming connections effectively.
 
-# 33_2: Description of Firewall at Server Level
+# 34_2: Description of Firewall at Server Level
 
 A server-level firewall is a security mechanism that controls incoming and outgoing network traffic based on predefined rules. It operates directly on the server to allow, block, or restrict access to specific ports and services.
 
@@ -12,7 +12,7 @@ By using tools like **firewalld**, administrators can define fine-grained rules 
 
 We have so many servers running in application and the client is asking for a firewall only at one server.
 
-# 33_3: Prescenario 
+# 34_3: Prescenario 
 
 Check the ip of the server.
 ```
@@ -30,7 +30,7 @@ The port 22 is also allowed in Ingress Rule.
 
 ![image](https://github.com/user-attachments/assets/d1a63823-f0ae-4f67-875f-5db333b18936)
 
-# 33_4: Installion of Firewalld
+# 34_4: Installion of Firewalld
 
 We have to install firewall at this server. This can be achieved by using this utility called firewalld.
 
@@ -46,7 +46,7 @@ Type y to continue
 
 Firewalld installation is completed.
 
-# 33_5: Status of Firewalld
+# 34_5: Status of Firewalld
 ```
 systemctl status firewalld
 ```
@@ -63,7 +63,7 @@ We will check again the status and now its active.
 
 ![image](https://github.com/user-attachments/assets/db3311f5-0c16-4b37-a4c2-7b2602a5b5df)
 
-# 33_6: Adding port to firewalld
+# 34_6: Adding port to firewalld
 
 For permanent:
 
@@ -81,7 +81,7 @@ We will both comands one for current session and another one for adding it to pe
 
 This is the command to add port to the server firewall and this port is allowed to pass the server.
 
-# 33_7: Understanding the command 
+# 34_7: Understanding the command 
 
  **Command Breakdown**
 * firewall-cmd: The primary command-line utility for managing firewalld. It allows you to configure zones, add or remove services/ports, and control 
@@ -96,7 +96,7 @@ This is the command to add port to the server firewall and this port is allowed 
     Zones in firewalld represent different levels of trust for network connections.
     The public zone is the default zone on most systems and is typically configured to allow only specific, explicitly permitted services or ports.
 
-# 33_8 : Granting access to another port.
+# 34_8 : Granting access to another port.
 
 We can see the list of the ports by executing below command.
 
@@ -119,7 +119,7 @@ firewall-cmd --list-ports
 
 ![image](https://github.com/user-attachments/assets/237613d7-4fba-490b-84ac-0d52058bb8b2)
 
-# 33_9: Other Firewalld commands
+# 34_9: Other Firewalld commands
 
 * To Stop the firewalld
 ```
@@ -134,7 +134,7 @@ firewall-cmd --zone=public --remove-port=22/tcp
 ```
 Need to remove both the current and permanent.
 
-# 33_10: Conclusion
+# 34_10: Conclusion
 
 In a server environment, even if the port is allowed for the entire network in the ingress rules of the security policy, connectivity issues may still occur on specific servers. This often points to server-specific firewall settings. To resolve such issues:
 
