@@ -1,10 +1,10 @@
-# 31_1: Overview:
+# 32_1: Overview:
 
 This lab will explore a scenario where an application team is unable to ping or telnet to an application server. While the issue may seem like a network problem, we will investigate step by step to determine the actual cause and demonstrate that there is no network issue. The lab will cover essential troubleshooting methods and configurations in detail
 
 
 
-# 31_2: Scenario
+# 32_2: Scenario
 
 We have two application servers configured as follows:
 
@@ -24,7 +24,7 @@ In the following sections, we will methodically investigate the root cause of th
 
 ![image](https://github.com/user-attachments/assets/d6e4466b-46b8-4d65-9465-01c93d4ceedf)
 
-# 31_3: Checking Firewall config
+# 32_3: Checking Firewall config
 
 * Ingress Rule
 
@@ -40,7 +40,7 @@ Telnet on port 22 is working but not on 3022.
 
 ![image](https://github.com/user-attachments/assets/cf713b64-83c5-4c24-a5c2-c0c0657992c2)
 
-# 31_4: Observations and Current Findings
+# 32_4: Observations and Current Findings
 
 Thus far, the following validations have been completed:
 
@@ -54,7 +54,7 @@ Thus far, the following validations have been completed:
 
 At this stage, while the network configuration appears to be correct, it is unclear whether the application on port 3022 is running and listening. The next step will involve verifying the application’s status to determine whether it is bound to port 3022 and accepting connections.
 
-# 31_5: Conclusion
+# 32_5: Conclusion
 ```
 netstat -plan| grep -i 22
 ```
@@ -74,7 +74,7 @@ The absence of output for port 3022 in the netstat command indicates that no app
 * The application might not be configured correctly to bind to port 3022.
 * There may be a misconfiguration in the service startup script or application settings.
 
-# 31_6: Understanding netstat -plan command
+# 32_6: Understanding netstat -plan command
 
 * A network utility that provides detailed information about active network connections, including:
   * Listening ports
