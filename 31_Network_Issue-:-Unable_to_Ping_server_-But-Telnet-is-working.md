@@ -2,7 +2,7 @@
 
 When troubleshooting network issues where you can connect to a server using Telnet but cannot ping it, it indicates specific network configurations or restrictions. Here’s a systematic guide to analyze and resolve the problem:
 
-# 30_1: Ping vs Telnet
+# 31_1: Ping vs Telnet
 
 * Ping uses the ICMP (Internet Control Message Protocol) to test network connectivity. A failed ping suggests ICMP packets are being blocked.
 
@@ -10,7 +10,7 @@ When troubleshooting network issues where you can connect to a server using Teln
 
 For details, please refer to https://github.com/Nirvan-Pandey/OCI_DOC/wiki/28_Telnet_VS_Ping
 
-# 30_2:  Possible Causes
+# 31_2:  Possible Causes
 
 * ICMP Blocked: Network devices (firewalls, routers) might block ICMP packets.
 
@@ -20,9 +20,9 @@ For details, please refer to https://github.com/Nirvan-Pandey/OCI_DOC/wiki/28_Te
 
 * Telnet Allowed: The TCP port for the Telnet connection is open, which indicates that application traffic is permitted.
 
-# 30_3: Steps to Troubleshoot
+# 31_3: Steps to Troubleshoot
 
-## 30_3_A: Verify Connectivity Using Telnet.
+## 31_3_A: Verify Connectivity Using Telnet.
 ```
 telnet <server_ip> <port>
 ```
@@ -30,7 +30,7 @@ Telnet Connection is working.
 
 ![image](https://github.com/user-attachments/assets/88d77140-6f20-4bb0-8917-d430b1878fbe)
 
-## 30_3_B: Test Ping.
+## 31_3_B: Test Ping.
 
 ```
 ping <server_ip>
@@ -39,7 +39,7 @@ Both instances are not able to ping each other.
 
 ![image](https://github.com/user-attachments/assets/d21d79c1-429d-4fcb-856e-09537032afb7)
 
-## 30_3_B: Check for ICMP Blocking
+## 31_3_B: Check for ICMP Blocking
 
 Ingress Rule
 
@@ -51,7 +51,7 @@ Egress Rule
 
 ![image](https://github.com/user-attachments/assets/83cc42b7-e000-49d4-975f-12fc5190e8a7)
 
-## 30_3_C: Create ICMP rule in Ingress Rule
+## 31_3_C: Create ICMP rule in Ingress Rule
 
 * Navigate Menu-->Networking-->Click on vcn-->Copy IPV4(series) of the public subnet
 
