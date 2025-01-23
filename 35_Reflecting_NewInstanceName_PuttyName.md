@@ -114,6 +114,9 @@ Reconnect to your instance using PuTTY.
 
 The new hostname should now appear in the terminal prompt.
 
+![image](https://github.com/user-attachments/assets/f568247d-b3a7-481f-8fba-153e7d15cfc5)
+
+
 
 35_6: Troubleshooting
 
