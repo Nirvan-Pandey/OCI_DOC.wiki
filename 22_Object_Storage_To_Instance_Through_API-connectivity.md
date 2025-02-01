@@ -208,6 +208,9 @@ Troubleshoot the policy again and edit the policy
 
 Since my user was administrator, thats why policy and instances were not able to communicate.
 Allowing the administrator group to manage object in Compute in the policy.
+```
+Allow group Administrators to manage object-family in compartment NP_Compute
+```
 
 ![image](https://github.com/user-attachments/assets/99f66007-16e9-4a04-9700-8d6ca342b52c)
 
