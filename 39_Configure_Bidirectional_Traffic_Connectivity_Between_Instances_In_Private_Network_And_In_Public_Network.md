@@ -34,5 +34,18 @@ Bidirectional traffic is allowed between the Jump Server and the Application Ser
 
 ![image](https://github.com/user-attachments/assets/d382ae12-d9bd-4007-a8e4-1f0615c88454)
 
+# 39_2: Step-by-Step Configuration
+
+## Step1: Instances overview
+
+![image](https://github.com/user-attachments/assets/b21e9b6c-233e-472b-8573-6d2ff280a990)
+
+![image](https://github.com/user-attachments/assets/ea0fe9e6-c8c0-4e5d-a4bf-709bfec6a47f)
+
+## Step2: Configure Security Lists
+
+
+
+
 
 
