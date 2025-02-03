@@ -87,7 +87,7 @@ vi privkey.pem
 
 Esc 
 Shift key + : 
-write wq to write and quit the eidtor.
+write wq to write and quit the editor.
 
 ![image](https://github.com/user-attachments/assets/75ff0fb3-de56-40ca-9c67-49b1234aff57)
 
