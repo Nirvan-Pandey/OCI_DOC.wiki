@@ -76,7 +76,7 @@ Proposed:
 
 ![image](https://github.com/user-attachments/assets/26403742-0728-409d-b9ec-01570302845c)
 
-# # 43_6: Configure a Manual Security List 
+# 43_6: Configure a Manual Security List 
 
 * Once a subnet is created, it has default security list. 
 
@@ -109,6 +109,38 @@ Proposed:
 ![image](https://github.com/user-attachments/assets/a5219a73-a538-43b9-a481-e5e7434f15fe)
 
 ![image](https://github.com/user-attachments/assets/d2f3dd7e-1102-4599-a9cc-9b1912ca6d09)
+
+# 43_7: Attaching Manual Security List to Public Subnet
+
+* Go to Public subnet and add the custom security list.
+
+![image](https://github.com/user-attachments/assets/20ca8a04-8482-4165-a0f7-409b97ebc406)
+
+![image](https://github.com/user-attachments/assets/ff7146a7-2585-4639-91df-d9574c9e1c57)
+
+* Custom security list is added to the Public subnet.
+
+![image](https://github.com/user-attachments/assets/6b592f17-c9a8-45c4-afa6-f14c8860f57c)
+
+* Remove the default security list from the public subnet.
+
+![image](https://github.com/user-attachments/assets/f7566c61-e644-465c-8d32-a8a84cd08371)
+
+* Now custom VCN with custom subnet and custom security list is attached to it.
+
+![image](https://github.com/user-attachments/assets/f8439308-979e-4e68-bc86-04fd0104839d)
+
+# 43_8: Creating an instance in this VCN
+
+* Name it as Bastion Server
+
+![image](https://github.com/user-attachments/assets/203599a5-cfbb-4301-9f28-50216d1de6b9)
+
+* Follow the normal process of creating instance and choose custom vcn(Hub_VCN)
+
+![image](https://github.com/user-attachments/assets/75355d54-4081-4b1b-801c-a7bd15392a1f)
+
+
 
 
 
