@@ -140,6 +140,96 @@ Proposed:
 
 ![image](https://github.com/user-attachments/assets/75355d54-4081-4b1b-801c-a7bd15392a1f)
 
+* Bastion Server Instance is created.
+
+![image](https://github.com/user-attachments/assets/04834531-8960-4def-8b76-f97c8c11d98c)
+
+# 43_9: Creating a Gateway.
+
+A gateway is essential for enabling communication between different networks, such as private subnets and the internet. It allows traffic to flow 
+securely, providing internet access, cross-network connectivity, and traffic routing. Different types of gateways, like Internet Gateway, NAT Gateway, 
+and VPN Gateway, serve specific purposes, such as public access, secure private connectivity, or on-premises integration. Choosing the right gateway 
+ensures efficient traffic management and security in cloud or on-premise environments. 
+An Internet Gateway is essential for enabling outbound and inbound internet access for resources in a public subnet. It allows instances, such as a Jump
+Server, to communicate with external networks while ensuring proper traffic routing. Without an Internet Gateway, instances in a public subnet cannot 
+access the internet or be accessed remotely. This setup is crucial for managing cloud resources securely and efficiently.
+
+* Navigate
+
+![image](https://github.com/user-attachments/assets/e124a9e0-b021-43f9-be01-7ad2680ef341)
+
+* Creating an Internet Gateway
+
+![image](https://github.com/user-attachments/assets/49ce03ad-93c1-406c-82e9-2e1649d213cd)
+
+![image](https://github.com/user-attachments/assets/bb966781-3695-48ee-aba2-0a6543b69544)
+
+# 43_10: Creating a Route Table at VCN Level.
+
+A Route Table is needed after creating an Internet Gateway to define how traffic should flow between the subnet and external networks. Without a route table entry pointing to the Internet Gateway (0.0.0.0/0), instances in the public subnet will not know how to reach the internet. This step ensures proper routing of outbound and inbound traffic, enabling external connectivity
+
+* Creation
+
+![image](https://github.com/user-attachments/assets/86ded706-c86e-4ae1-b7dd-9a6a63d91768)
+
+![image](https://github.com/user-attachments/assets/ed9d5737-6bb0-4555-b153-2f4c9fcd78cf)
+
+* Route table is created.
+
+![image](https://github.com/user-attachments/assets/bcbed5dd-b5d8-42a3-832b-38c14665c9ef)
+
+![image](https://github.com/user-attachments/assets/4c9c8567-4140-43dd-918d-1d8964d80cbf)
+
+
+**Note: This route table is created at VCN level. But we need to create VCN at the subnet level. This will result in allowing only particular subnet to connect outside world.**
+
+
+# 43_11: Creating a Route Table at Subnet Level.
+
+* Go to the public subnet and it has attached default route table.
+
+![image](https://github.com/user-attachments/assets/5404afe9-d961-41eb-b96c-da8d83d738e5)
+
+* Editing this Public Subnet of Hub VCN.
+
+Choosing the route table created by us & save changes.
+
+![image](https://github.com/user-attachments/assets/f56fa20b-c141-4805-8d44-20ca4ce38e28)
+
+![image](https://github.com/user-attachments/assets/98433ebc-73a6-4682-b66f-50dc8d0b60c4)
+
+![image](https://github.com/user-attachments/assets/6d66e4c4-6d97-48ef-8d5d-73f7256895ed)
+
+* Now we will define route to this [Hub_VCN_Public_Subnet_RT]
+
+![image](https://github.com/user-attachments/assets/b0fd450b-5d3c-4bf1-bd0a-d7df77e00b48)
+
+![image](https://github.com/user-attachments/assets/04a73a15-a850-48c6-bbe7-d4671fa2c53b)
+
+![image](https://github.com/user-attachments/assets/493f29cc-20d8-4c1c-886e-9806b1542435)
+
+![image](https://github.com/user-attachments/assets/23571f33-6aee-4b96-bdea-519f925450c4)
+
+# 43_12: Testing Connectivity
+
+* IP of Bastion Server
+
+![image](https://github.com/user-attachments/assets/7baf8f26-bbe4-4ff1-bfe6-c923f596f22f)
+
+* Connection is successful.
+
+![image](https://github.com/user-attachments/assets/34e05018-884b-4c57-91c2-bbb83d33fb1f)
+
+![image](https://github.com/user-attachments/assets/5b17b243-6488-43ff-82a9-db431a1e7448)
+ 
+
+# 43_13: Conclusion
+
+**We have successfully created a custom Hub VCN with a custom Public Subnet and Security List. Additionally, we deployed a new instance in this VCN and enabled external access using an Internet Gateway, Route Table, and custom routing rules. This setup ensures secure and controlled connectivity, allowing efficient management of cloud resources.**
+
+
+
+
 
 
 
