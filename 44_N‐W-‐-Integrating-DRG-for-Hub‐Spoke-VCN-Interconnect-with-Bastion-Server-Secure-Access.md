@@ -104,7 +104,21 @@ Please note tht DRG is connected at VCN level only.
 
 ![image](https://github.com/user-attachments/assets/720571f6-12f6-4dd2-8918-0660e7a7e5be)
 
+# 44_6: Testing
 
+![image](https://github.com/user-attachments/assets/c812e47e-a4a5-45ce-90ee-300cce07404d)
+
+The Spoke Private Subnet Instance is now accessible from Hub Public Subnet.
+
+![image](https://github.com/user-attachments/assets/058403af-5893-4b3e-bb82-bca5456cf486)
+
+# 44_7: Conclusion
+
+In this repository, we have successfully configured Hub-Spoke VCN Interconnect with Bastion Server Secure Access using Dynamic Routing Gateway (DRG). The key achievements of this setup include:
+
+✅ Created and attached a DRG to enable secure communication between the Hub VCN and Spoke VCN.
+✅ Configured route tables and security lists to allow controlled traffic flow between the public subnet (Hub VCN) and private subnet (Spoke VCN).
+✅ Verified connectivity from the Bastion Server (Hub VCN, Public Subnet) to the Application Server (Spoke VCN, Private Subnet) using nc -zv, ensuring a successful and secure interconnection.
 
 
 
