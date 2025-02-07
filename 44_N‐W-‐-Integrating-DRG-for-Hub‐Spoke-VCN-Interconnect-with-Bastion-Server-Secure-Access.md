@@ -10,7 +10,9 @@ In this lab, we will set up a Hub-Spoke VCN architecture with a Bastion Server t
 
 # 44_2: Creation of DRG 
 
-## Navigate to Networking-->Customer Connectivity-->Dynamic Routing Gateway
+## Navigation
+
+Networking-->Customer Connectivity-->Dynamic Routing Gateway
 
 ![image](https://github.com/user-attachments/assets/0381a04a-95de-4755-b83b-4fbf2bb85da5)
 
