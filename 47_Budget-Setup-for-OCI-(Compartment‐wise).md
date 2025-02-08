@@ -1,8 +1,8 @@
-# 46_1: Overview
+# 47_1: Overview
 
 Oracle Cloud Infrastructure (OCI) provides a Budget Service that helps track and manage cloud spending at the compartment level. This lab outlines the steps to set up a budget for OCI spend on a compartment basis.
 
-# 46_2: Navigating to Budget Service
+# 47_2: Navigating to Budget Service
 
 * Navigate to Billing > Budgets.
 
@@ -12,7 +12,7 @@ Oracle Cloud Infrastructure (OCI) provides a Budget Service that helps track and
 
 ![image](https://github.com/user-attachments/assets/f1e39178-51c2-4fb9-ad6a-41a40f132df0)
 
-# 46_3: Creating a Budget
+# 47_3: Creating a Budget
 
 * Click Create Budget.
 
@@ -26,7 +26,7 @@ Oracle Cloud Infrastructure (OCI) provides a Budget Service that helps track and
 
 ![image](https://github.com/user-attachments/assets/12b0c577-4268-4656-bdf0-5dd8160390e2)
 
-# 46_4: Adding Budget Alert Rule
+# 47_4: Adding Budget Alert Rule
 
 * Choose Threshold Type (e.g., actual spend or forecasted spend).
 
@@ -42,6 +42,6 @@ Oracle Cloud Infrastructure (OCI) provides a Budget Service that helps track and
 
 ![image](https://github.com/user-attachments/assets/68dc85fd-f574-40a6-80ea-76434cc8a984)
 
-# 46_5: Conclusion
+# 47_5: Conclusion
 
 This guide provided a step-by-step process to set up OCI budget monitoring for individual compartments, helping in cost management and ensuring spending control. Screenshots can be added for better visualization.
