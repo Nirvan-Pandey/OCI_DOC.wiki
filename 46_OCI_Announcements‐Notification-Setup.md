@@ -1,8 +1,8 @@
-# 45_1: Overview
+# 46_1: Overview
 
 Oracle Cloud Infrastructure (OCI) provides an Announcements Service to keep users informed about maintenance events, updates, and system notices. This lab guides you through setting up notifications for OCI Announcements using the Notifications and Events services.
 
-# 45_2: Step by Step guide
+# 46_2: Step by Step guide
 
 ## Step1: Navigation
 
