@@ -64,3 +64,44 @@ echo "Script execution completed."
 4. Save the file (Ctrl + S or Click on the File menu in the top-left corner and Select Save or Save All to save changes).
   However OCI Code Editor supports auto-save, meaning changes are saved automatically as you type.
 
+## Step 3: Run the Shell Script
+   1. Right-click on OCIScript.sh and select "Open in Integrated Terminal".
+
+![image](https://github.com/user-attachments/assets/fe0d4104-cb35-461a-a959-f3de120fdfea)
+
+   2. Provide execute permissions to the script:
+```
+chmod 755 OCIScript.sh
+```
+   3. Run the script:
+```
+./OCIScript.sh
+```
+![image](https://github.com/user-attachments/assets/03b25118-b888-4d83-95e7-cf2676d36e38)
+![image](https://github.com/user-attachments/assets/746b1cd7-6bbe-41be-81a4-cc2fff5f21fd)
+
+By following these steps, you have successfully created a folder, written a shell script, and executed it in OCI Code Editor.
+
+# 49_4: Running CLI Commands in OCI Code Editor
+
+The OCI CLI Utility is pre-installed within the OCI Code Editor, allowing you to run commands directly.
+
+Step 1: Check OCI CLI Version
+```
+oci --version
+```
+![image](https://github.com/user-attachments/assets/c9af4448-3fbd-4336-b008-bf4c25bbaeeb)
+
+Step 2: List All Available Compartments
+```
+oci iam compartment list --all
+```
+![image](https://github.com/user-attachments/assets/e9e7044a-f1b9-43ee-a53a-65fc1a5718aa)
+
+Step 3: Get Details of a Specific Compute Instance
+```
+oci compute instance get --instance-id <instance-ocid>
+```
+![image](https://github.com/user-attachments/assets/b9a32144-4f14-4332-a5a6-b817aa98840e)
+
+
