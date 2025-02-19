@@ -104,4 +104,22 @@ oci compute instance get --instance-id <instance-ocid>
 ```
 ![image](https://github.com/user-attachments/assets/b9a32144-4f14-4332-a5a6-b817aa98840e)
 
+Step 4: List All Compute Instances in a Compartment
+```
+oci compute instance list --compartment-id <compartment-ocid>
+```
+![image](https://github.com/user-attachments/assets/ae8444d3-3338-443c-83af-3b0e07c59611)
+
+Step 5: Check Disk Usage
+```
+df -h
+```
+![image](https://github.com/user-attachments/assets/cf9108e2-d57e-4111-a42c-a96bdf01f8d3)
+
+Step 6: List Block Devices
+```
+lsblk
+```
+![image](https://github.com/user-attachments/assets/b08712f6-1bce-41a5-bc23-78fb3576d42e)
+
 
