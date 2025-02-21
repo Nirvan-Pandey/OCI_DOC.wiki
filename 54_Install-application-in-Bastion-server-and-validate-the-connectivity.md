@@ -55,36 +55,103 @@ vi index.html
 Add the following content inside the file:
 ```
 <html>
+<head>
+    <title>Bastion Server</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        p {
+            font-size: 18px;
+            color: #34495e;
+        }
+    </style>
+</head>
 <body>
-<h1>Welcome to the Bastion Server!</h1>
+    <h1>Welcome to the Bastion Server!</h1>
+    <p><strong>VCN:</strong> Hub_VCN_Public_Subnet</p>
+    <p><strong>Private IP:</strong> 172.0.0.246</p>
+    <p>Server is up and running. Enjoy secure access!</p>
 </body>
 </html>
-```
 Save and exit the file.
+
+![image](https://github.com/user-attachments/assets/de2cd125-530c-47a4-9e9b-040176c31258)
+![image](https://github.com/user-attachments/assets/040f1899-c58d-495b-8b1c-0c189b650e34)
 
 9. Verify the content of the index.html file:
 ```
 cat index.html
 ```
-54_3: Validation
+![image](https://github.com/user-attachments/assets/12ddd31c-8d55-43c8-8eac-d6d83cd66539)
 
-Check if the Apache server is running and accessible:
+# 54_3: Validation
 
-curl http://localhost
+1. Check the public IP of the Bastion Server1.
 
-This should return the content of index.html.
+![image](https://github.com/user-attachments/assets/7b1b464b-e000-414b-9be3-ba348072c34d)
 
-Retrieve the public IP of the Bastion server:
+2. Access the application from a web browser:
 
-curl ifconfig.me
-
-Access the application from a web browser:
 Open a browser and navigate to:
 
-http://<public-ip>
+http:129.159.118.103
 
-You should see the message: "Welcome to the Bastion Server!"
+![image](https://github.com/user-attachments/assets/6daeb00f-474d-4840-aca1-97dc1c4b2ce3)
 
-54_5: Conclusion
+Bastion server's web page is not loading, let's troubleshoot the issue step by step.
+
+# 54_4: Troubleshooting
+
+1. Go to Hub VCN of the Bastion server1.
+
+![image](https://github.com/user-attachments/assets/f4347c4d-954d-4d66-bc47-1687274828ab)
+![image](https://github.com/user-attachments/assets/48da7cd8-db31-404b-844d-e183d36df72e)
+
+2. Navigate to Hub VCN subnet
+
+![image](https://github.com/user-attachments/assets/afd7aa00-38c5-4e4e-859f-1c9e206fc271)
+
+3. Verify Security List Rules
+
+![image](https://github.com/user-attachments/assets/251721e5-ac38-42f1-ae40-478bba762b21)
+![image](https://github.com/user-attachments/assets/180fd3aa-0d72-4677-beda-86bc82c3081a)
+
+4. HTTP works on port 80 and there is no rule defined in ingress rule. 
+
+![image](https://github.com/user-attachments/assets/ba5d535b-35ca-4d9e-953d-447d5605157a)
+![image](https://github.com/user-attachments/assets/fef8f3eb-c437-4e4c-b691-9f3201b166c8)
+![image](https://github.com/user-attachments/assets/3399575f-63e5-48be-9987-6aa10983de7f)
+
+5. Validating the URL again in the browser(Unsuccessful)
+
+![image](https://github.com/user-attachments/assets/0f11bf62-d746-41f5-8d38-5baba33d7578)
+
+6. Checking the status of firewalld.
+```
+ systemctl status firewalld
+```
+![image](https://github.com/user-attachments/assets/173e4616-1999-4f3f-9562-1f3d15ea287c)
+
+Its active.
+
+7. Disabling the firewall.
+
+```
+systemctl stop firewalld
+```
+![image](https://github.com/user-attachments/assets/e1062508-8779-4614-ac97-3f63e99ad2ef)
+
+8. Validating in the browser. (Successful)
+
+![image](https://github.com/user-attachments/assets/8c7a1cac-1409-47ce-8955-60cd26603f36)
+
+
+# 54_5: Conclusion
 
 This lab successfully installed the HTTPD application on a Bastion server, configured a basic web page, and validated its accessibility over the public internet.
