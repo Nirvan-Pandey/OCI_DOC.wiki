@@ -1,10 +1,10 @@
-# 49_1: Introduction
+# 53_1: Introduction
 
 In Oracle Cloud Infrastructure (OCI), instances in a private subnet do not have direct internet access. However, certain use cases require these instances to access the internet for software updates, patches, and API calls without being publicly accessible. To achieve this, we use a NAT Gateway (Network Address Translation Gateway).
 
 A NAT Gateway allows outbound internet access for instances in a private subnet, while blocking any inbound connections. This ensures security while enabling essential network functions.
 
-# 49_2:  Use Case
+# 53_2:  Use Case
 
 * Private compute instances need internet access for OS updates, software downloads, and API calls.
 
@@ -12,7 +12,7 @@ A NAT Gateway allows outbound internet access for instances in a private subnet,
 
 * A one-way connectivity setup where private instances can reach the internet, but the internet cannot reach them.
 
-# 49_3: Steps to Set Up a NAT Gateway
+# 53_3: Steps to Set Up a NAT Gateway
 
 ## Step1: Create a NAT Gateway
 
@@ -61,7 +61,7 @@ Ping is successful.
 
 ![image](https://github.com/user-attachments/assets/66cc9bf5-b7eb-46dd-9ab4-47f6e5f6bba0)
 
-# 49_4: . Conclusion
+# 53_4: Conclusion
 
 By setting up a NAT Gateway, private instances can securely access the internet without exposing them to inbound traffic. This is ideal for scenarios requiring software updates, license verifications, or API calls while maintaining a secure private network.
 
