@@ -9,12 +9,14 @@ The purpose of this lab is to install an application on the Bastion server (publ
 ![image](https://github.com/user-attachments/assets/e94ed6df-2726-4921-8506-71904f876d79)
 
 2. Switch to root user:
+
 ```
 sudo su - root
 ```
 ![image](https://github.com/user-attachments/assets/d6c4f7c5-60ef-48d4-939b-ac3a3a537f45)
 
 3. Install the HTTPD package:
+
 ```
 yum install httpd -y
 ```
@@ -45,10 +47,10 @@ cd /var/www/html/
 ```
 ls -lrth
 ```
-
 ![image](https://github.com/user-attachments/assets/4bf05e43-e957-4744-9287-21b92f5786f2)
 
 8. Create and edit an index.html file:
+
 ```
 vi index.html
 ```
@@ -79,6 +81,8 @@ Add the following content inside the file:
     <p>Server is up and running. Enjoy secure access!</p>
 </body>
 </html>
+```
+
 Save and exit the file.
 
 ![image](https://github.com/user-attachments/assets/de2cd125-530c-47a4-9e9b-040176c31258)
