@@ -68,8 +68,11 @@ By setting up a NAT Gateway, private instances can securely access the internet 
 Key Takeaways:
 
 ✔ One-way internet access for private instances.
+
 ✔ No need for a public IP on the private instance.
+
 ✔ More secure than using an Internet Gateway.
+
 ✔ Route table must be updated for traffic to flow through the NAT Gateway.
 
 This setup ensures secure, controlled, and efficient internet access for your OCI private instances
