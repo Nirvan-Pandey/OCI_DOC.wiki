@@ -2,7 +2,7 @@
 
 This document provides detailed instructions on how to rename the hostname of a Linux instance, which affects the name displayed in PuTTY sessions. If you have renamed your instance in OCI but the old hostname is still shown, follow these steps to resolve the issue.
 
-35_2: Check the Current Hostname
+# 35_2: Check the Current Hostname
 
 * OCI Instance has been renamed as **Application_Server**. 
 
@@ -17,11 +17,11 @@ hostname
 
 This will display the current hostname of the system.
 
-35_3: Update the Hostname
+# 35_3: Update the Hostname
 
 You can change the hostname temporarily or permanently.
 
-35_3_1: Temporary Change
+## 35_3_1: Temporary Change
 
 To change the hostname temporarily (until the next reboot):
 ```
@@ -36,7 +36,7 @@ Replace <new-hostname> with your desired hostname.
 ![image](https://github.com/user-attachments/assets/3f13ead1-a52d-4d6a-9bdd-a308350c9c6e)
 
 
-35_3_2: Permanent Change
+## 35_3_2: Permanent Change
 
 To make the hostname change permanent:
 
@@ -82,7 +82,7 @@ ControlKey + x to exit
 
 Save and exit both files.
 
-35_4: Apply the Changes
+# 35_4: Apply the Changes
 
 To apply the changes without rebooting the system:
 
@@ -106,7 +106,7 @@ Alternatively, reboot the system to ensure all services recognize the new hostna
 sudo reboot
 ```
 
-35_5: Verify in PuTTY
+# 35_5: Verify in PuTTY
 
 Disconnect your current PuTTY session.
 
@@ -118,7 +118,7 @@ The new hostname should now appear in the terminal prompt.
 
 
 
-35_6: Troubleshooting
+# 35_6: Troubleshooting
 
 Ensure you have administrative (sudo) privileges to modify system files.
 
