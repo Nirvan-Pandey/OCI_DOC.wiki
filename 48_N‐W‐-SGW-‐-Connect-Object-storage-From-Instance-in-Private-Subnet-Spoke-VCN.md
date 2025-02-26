@@ -45,6 +45,9 @@ ls-lrth
 ![image](https://github.com/user-attachments/assets/7eb7dce4-c5fb-4b15-9472-f4a8e3ba40fb)
 
 Ensure correct permissions for the private key.
+```
+chmod 600 privkey.pem
+```
 
 ![image](https://github.com/user-attachments/assets/6aa579af-a589-4a17-96ae-db27ff530e03)
 
