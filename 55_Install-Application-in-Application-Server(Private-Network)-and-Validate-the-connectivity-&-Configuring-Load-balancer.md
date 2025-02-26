@@ -125,25 +125,6 @@ After successfully installing HTTPD in a private network and access it via a bro
 * Load Balancer forwards traffic to the Application Server in the private subnet.
 * The Application Server responds with the web page (index.html)
 
-                     +-----------------------------+
-                     |       OCI Load Balancer     |  
-                     | (Private, Handling Traffic) |
-                     +-------------+---------------+
-                                   |
-            ------------------------------------------------
-            |                                              |
-  +-----------------------+                      +-----------------------+
-  |  Web Subnet (Private) |                      |  App Subnet (Private) |
-  |  - Load Balancer      |                      |  - Application Server |
-  |                       |                      |  - HTTPD Installed    |
-  +-----------------------+                      +-----------------------+
-                                   |
-                    +--------------------------------+
-                    |      Network Security Group    |
-                    |  - Allow HTTP (port 80)       |
-                    |  - Allow LB to Backend        |
-                    +--------------------------------+
-
 # 55_6: Create Web Subnet/ Web Layer
 
 1. Navigate to the Private VCN 
@@ -272,6 +253,181 @@ No rule is found here, hence we need to create Egress rule for Web Subnet to go 
 
 ![image](https://github.com/user-attachments/assets/9216b676-3afd-4a99-9a85-3c6dadc64264)
 ![image](https://github.com/user-attachments/assets/daf9dfc8-7d21-480c-b23c-1578ab8cd27b)
+
+After doing this, still we are not to able to open the URL
+
+# 55_9: Neccessity of Internet Gateway
+
+We have successfully installed the HTTPD application on our Application Layer (private subnet) and configured the Web Subnet and Web Security List. Additionally, we have set up a Load Balancer to route traffic to the private application server.
+
+## Current Traffic Flow:
+
+1️⃣ The end-user sends a request to the Load Balancer.
+
+2️⃣ The Load Balancer attempts to forward the request to the Application Server (Private Subnet).
+
+3️⃣ The Application Server is expected to serve the index.html page through HTTPD.
+
+However, we are still unable to access the web application.
+
+## Why is it Stuck?
+
+The Web Layer (Load Balancer and Web Subnet) does not have a route to the Internet.
+The Application Server is in a private subnet, so it cannot reach external repositories for software updates or respond to requests effectively.
+Solution: Create an Internet Gateway
+To resolve this, we need to:
+✅ Create an Internet Gateway in the Virtual Cloud Network (VCN).
+
+✅ Attach the Internet Gateway to the Web Subnet via the Route Table.
+
+✅ Ensure egress rules allow outbound traffic from the Web Layer to the Internet.
+
+Once the Internet Gateway is in place, the Web Layer can communicate with external users, allowing proper request flow and enabling access to the web application through the Load Balancer
+
+Creating Internet Gateway
+
+![image](https://github.com/user-attachments/assets/37fd628b-346b-45e3-ae8c-1ff182c6f132)
+![image](https://github.com/user-attachments/assets/1744e5d9-845f-4a66-b4c0-71879179c4e1)
+![image](https://github.com/user-attachments/assets/ab5df609-8f1c-4194-acda-d0d05b648220)
+
+Attaching the IG to Web Route Table
+
+![image](https://github.com/user-attachments/assets/1a757e9e-3017-4b28-a0e4-06ede4c9d3cd)
+![image](https://github.com/user-attachments/assets/6db5a2a8-b26f-49b2-80ae-a24a8754a64b)
+![image](https://github.com/user-attachments/assets/73e4ffd7-dc44-4be2-8552-28cbf39a4bae)
+
+
+Trying Again by pasting Load Balancer Public IP in the browser: 
+
+![image](https://github.com/user-attachments/assets/8b8b264d-4b65-425b-8d6b-3d507bef53f3)
+
+![image](https://github.com/user-attachments/assets/3a37d7d1-2df1-49f4-bdc0-87265d49f1ff)
+
+
+# 55_10: Horizontal Scaling
+
+A web application running on one server struggles with traffic spikes. Instead of upgrading it, additional servers are added behind a load balancer to evenly distribute the load. Horizontal scaling is used to increase system capacity and performance by adding more machines (servers) to a system instead of upgrading a single machine. It distributes traffic across multiple servers, reducing the load on any single machine.
+
+To further enhance scalability and reliability, I will install one more application server in another private subnet and attach it to the backend set of the Load Balancer. This setup will ensure that traffic is evenly distributed between Application Server and Application Server 1, improving fault tolerance, availability, and overall system performance.
+
+1. Installed another httpd appliation in Application Server1. 
+
+![image](https://github.com/user-attachments/assets/08c55a72-6df9-44ec-912a-4fb4fc113ff5)
+
+![image](https://github.com/user-attachments/assets/1ac994aa-7d9e-410c-a9ef-46fbf7310605)
+
+2. Editing and reading the index.file 
+```
+<html>
+<head>
+    <title>Application Server</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        p {
+            font-size: 18px;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the Application Server 1 !</h1>
+    <p><strong>VCN:</strong> NP_Test_VCN (Spoke VCN)</p>
+    <p><strong>Private IP:</strong> 10.0.1.27</p>
+    <p>Server is up and running. Enjoy secure access!</p>
+</body>
+</html>
+```
+![image](https://github.com/user-attachments/assets/abe0e674-685b-45c0-8c91-c1b3292b39b3)
+
+3. Adding this application server 1 to the backend of exisiting Load Balancer
+
+3_A: Navigating to Load Balancer
+
+![image](https://github.com/user-attachments/assets/02194579-5f9c-408d-a869-8b089a9d497e)
+
+3_B: Go to Backend Set
+
+![image](https://github.com/user-attachments/assets/78e26c74-5678-4144-b1cc-c8691328616b)
+
+3_C: Navigate to Backends.
+
+![image](https://github.com/user-attachments/assets/f8779930-51b0-43e2-a4b0-69ee1bf90ebd)
+
+3_D: Add backends
+
+![image](https://github.com/user-attachments/assets/906cfc1b-0467-4010-a01c-0d2cdf505b17)
+
+3_E: Add the New Instance Application Server 1
+![image](https://github.com/user-attachments/assets/aa9cd6d3-bdd7-4e40-b585-620d6167965a)
+![image](https://github.com/user-attachments/assets/45836b15-8414-4819-a1aa-7b748c0bcb26)
+![image](https://github.com/user-attachments/assets/7bb06e37-cdc8-4832-a3e4-485828fbbc1a)
+
+3_F: Backend is updated with New Application Server1 but health is critical. 
+
+![image](https://github.com/user-attachments/assets/9074ce72-293e-4491-84ab-75b8e44b1597)
+
+4. Resolving Backend set in critical health.
+
+
+4_A: Check the status of the httpd application.- Its running.
+```
+systemctl status httpd
+```
+![image](https://github.com/user-attachments/assets/75f6f0bd-9a72-494c-84a3-aafc84c00eb1)
+
+4_B: If application is Dead, then run below command.
+```
+systemctl start httpd
+```
+
+4_C: Check the status of the firewall. It is also active. 
+```
+systemctl status firewalld
+```
+![image](https://github.com/user-attachments/assets/a1be7f65-0f8d-4636-a57e-2a04c7d79356)
+
+4_D: Check the firewall ports. - No port is added.
+```
+firewall-cmd --list-ports
+```
+![image](https://github.com/user-attachments/assets/816affef-a325-47e5-bf8d-4a70fe778102)
+
+4_E: Add port 80 in the list and confirm the ports.
+```
+firewall-cmd --permanent --zone=public --add-port=80/tcp
+```
+```
+systemctl restart firewalld
+```
+```
+firewall-cmd --list-ports
+```
+![image](https://github.com/user-attachments/assets/9f72ef1b-a80d-44b5-a0d4-0fb0da826ad6)
+
+4_F: Load Balancer Backend's health is OK Now.
+
+![image](https://github.com/user-attachments/assets/b33554f3-046e-4a7a-9272-f69e9e621f3a)
+
+5. Validating in URL.
+
+![image](https://github.com/user-attachments/assets/55593276-a175-4da6-aa9d-99306a6a273f)
+
+Application Server
+
+![image](https://github.com/user-attachments/assets/1d2c760e-413b-4601-99e8-98ad112fd03e)
+
+Application Server 1
+
+![image](https://github.com/user-attachments/assets/2b3054cd-d18d-4ba6-b82b-f4f8f841a54c)
+
+
 
 
 
