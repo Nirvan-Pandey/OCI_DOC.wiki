@@ -182,11 +182,15 @@ vi fstab
 ```
 /dev/mapper/vg_u01-lv_u01  /u01  ext4  defaults,_netdev,nofail 0 2
 ```
-Step2: Run the command "systemctl daemon-reload" to mount this volume premanently.
+Step3: After adding this line in /etc/fstab, we have to run mount –a command.
+```
+mount -a
+```
+Step4: Run the command "systemctl daemon-reload" to mount this volume premanently.
 ```
 systemctl daemon-reload
 ```
-Step3: See Again to confirm by using df -h
+Step5: See Again to confirm by using df -h
 
 ![image](https://github.com/user-attachments/assets/0f92da72-6d5d-4dc5-ad76-7e4d8208e0a2)
 
