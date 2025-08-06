@@ -62,7 +62,7 @@ Below are the steps to create a compute instance in OCI
 
 ![image](https://github.com/user-attachments/assets/920d6563-cc76-4b13-8d70-5cc04b572b31)
 
-
+![image] (https://github.com/user-attachments/assets/ada9b355-2419-4bda-a7ff-12eeb08c6c4a)
  
 
 
